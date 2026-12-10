@@ -382,9 +382,9 @@ dependencies = [
 
 [[package]]
 name = "patina"
-version = "24.6.0"
+version = "24.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "100cce0ff3adab86dd1682fc5cce0f6f300a2f97c20eb6832c0ad86f65429e59"
+checksum = "0d1f937e766ca32dd7f6c8767f7cc916135c5916adfecd351f5f645555feb84d"
 dependencies = [
  "atomic_refcell",
  "compile-time",
@@ -408,9 +408,9 @@ dependencies = [
 
 [[package]]
 name = "patina_macro"
-version = "24.6.0"
+version = "24.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c9ef19a6c0ca13a91181342543b2ae5b542dda127760f7de8468f78748080420"
+checksum = "615fa726d868d18af214e72082a96d31cfcb2ab789b9c517ffd4d10ecffede10"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -420,9 +420,9 @@ dependencies = [
 
 [[package]]
 name = "patina_stacktrace"
-version = "24.6.0"
+version = "24.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "41930f73341e4e6a56209fddca928fcdd03cc581f9a244da301d4ec6023798b3"
+checksum = "304dd7c967afb9433b5400f412706a69bf7ff2b0e35544cef8da467607d87081"
 dependencies = [
  "log",
  "patina",
