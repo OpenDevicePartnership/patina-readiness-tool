@@ -31,11 +31,14 @@ words:
   - keccak
   - libdxe
   - mdbook
+  - miri
+  - miriflags
   - nocapture
   - uefishell
   - ungated
   - vswhere
   - withf
   - zbuild
+  - zmiri
   - zsanitizer
   - zunstable
