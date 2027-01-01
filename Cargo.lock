@@ -163,6 +163,29 @@ dependencies = [
 ]
 
 [[package]]
+name = "compile-time"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "72196c3ad358618b77e0c8395b977786e89482d97761d28f4a6c719c28c2e1af"
+dependencies = [
+ "compile-time-macros",
+]
+
+[[package]]
+name = "compile-time-macros"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5c5319cbb7d6ce9f683e79149506f5786db2b785c8d2818987bbd38a751fc478"
+dependencies = [
+ "macro-string",
+ "proc-macro2",
+ "quote",
+ "rustc_version",
+ "syn 3.0.10",
+ "time",
+]
+
+[[package]]
 name = "crossterm"
 version = "0.29.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -207,7 +230,7 @@ dependencies = [
  "cfg-if",
  "linked_list_allocator",
  "log",
- "patina",
+ "patina 24.6.1",
  "patina_stacktrace",
  "serde",
  "serde_json",
@@ -225,7 +248,7 @@ dependencies = [
  "dxe_readiness_capture",
  "goblin",
  "log",
- "patina",
+ "patina 24.6.1",
  "serde",
  "serde_json",
  "uuid",
@@ -325,6 +348,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
+name = "macro-string"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6e7b3a5bbb2f63aaa223a671ea1bd0e7bc16bd30ce387324cf63995deaddbbd2"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.10",
+]
+
+[[package]]
 name = "memchr"
 version = "2.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -343,6 +377,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
 dependencies = [
  "autocfg",
+]
+
+[[package]]
+name = "num_threads"
+version = "0.1.8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cabcc654086861f9e1bc5115258de62ef92c79b20f4615a1b0cc57c4e82027d4"
+dependencies = [
+ "libc",
 ]
 
 [[package]]
@@ -387,20 +430,42 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0d1f937e766ca32dd7f6c8767f7cc916135c5916adfecd351f5f645555feb84d"
 dependencies = [
  "atomic_refcell",
- "compile-time",
+ "compile-time 0.2.0",
  "fallible-streaming-iterator",
  "fixedbitset",
  "goblin",
  "log",
  "num-traits",
- "patina_macro",
+ "patina_macro 24.6.1",
  "r-efi",
- "safe-mmio",
+ "safe-mmio 0.3.2",
  "scroll",
  "serde",
  "serde_json",
  "spin",
- "uart_16550",
+ "uart_16550 0.8.1",
+ "uuid",
+ "zerocopy",
+ "zerocopy-derive",
+]
+
+[[package]]
+name = "patina"
+version = "25.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7f0324277548c5ea90802b602f2a46ec2db6475b2f559b25e97b55f89b1dee45"
+dependencies = [
+ "atomic_refcell",
+ "compile-time 0.4.0",
+ "fallible-streaming-iterator",
+ "log",
+ "num-traits",
+ "patina_macro 25.0.0",
+ "r-efi",
+ "safe-mmio 0.4.2",
+ "scroll",
+ "spin",
+ "uart_16550 0.9.0",
  "uuid",
  "zerocopy",
  "zerocopy-derive",
@@ -419,13 +484,25 @@ dependencies = [
 ]
 
 [[package]]
-name = "patina_stacktrace"
-version = "24.6.1"
+name = "patina_macro"
+version = "25.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "304dd7c967afb9433b5400f412706a69bf7ff2b0e35544cef8da467607d87081"
+checksum = "64651437c306a220e6c20214df91b2e217db7702163307898c2992c60bc064aa"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.10",
+ "uuid",
+]
+
+[[package]]
+name = "patina_stacktrace"
+version = "25.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1eccc8a08e5a9a3c6e6c1fe1aecc02caaffb6a10fae8386ab52c8d8ca13fc979"
 dependencies = [
  "log",
- "patina",
+ "patina 25.0.0",
 ]
 
 [[package]]
@@ -520,6 +597,15 @@ name = "safe-mmio"
 version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e885ed64c91774b671612cb99dda2ede3738b0aa2d39a85a1471b20bf09eabe0"
+dependencies = [
+ "zerocopy",
+]
+
+[[package]]
+name = "safe-mmio"
+version = "0.4.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "28132dcc6a3081625d0370e0685bb32ea0fe5f99617a698173df87e9f81f35ec"
 dependencies = [
  "zerocopy",
 ]
@@ -658,7 +744,9 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cdb87b95ec50ddfa440816d227a17b2ccbdda963a316a727fda0fc4334f7d134"
 dependencies = [
  "deranged",
+ "libc",
  "num-conv",
+ "num_threads",
  "powerfmt",
  "serde_core",
  "time-core",
@@ -686,6 +774,15 @@ name = "uart_16550"
 version = "0.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e1da273f7d8d9a37950980a0b75e680169c4cc47de6ed7dccf3749cbaf5976e2"
+dependencies = [
+ "bitflags",
+]
+
+[[package]]
+name = "uart_16550"
+version = "0.9.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a97f2587e2352cdee51c1f55c3eef6ddd4bcb08a9119bfbce800dd4a198fc42a"
 dependencies = [
  "bitflags",
 ]
